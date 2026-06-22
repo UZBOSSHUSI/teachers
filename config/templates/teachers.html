@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+
+{% block title %}Ustozlar - Filter{% endblock %}
+
+{% block extra_css %}
+<style>
+    .filter-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 50px;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.02);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .filter-btn {
+        padding: 14px 30px;
+        border-radius: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        color: #94a3b8;
+        background: transparent;
+        border: 1px solid transparent;
+        font-size: 1.05rem;
+    }
+
+    .filter-btn:hover {
+        color: white;
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .filter-btn.active {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: white;
+        border-color: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+    }
+
+    .teachers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 40px;
+    }
+
+    .teacher-card {
+        background: #0d0d0f;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        position: relative;
+    }
+
+    .teacher-card:hover {
+        transform: translateY(-12px) scale(1.02);
+        border-color: var(--primary);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(99, 102, 241, 0.2);
+    }
+
+    .teacher-image-wrapper {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 4/5;
+    }
+
+    .teacher-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .teacher-card:hover .teacher-image {
+        transform: scale(1.1);
+    }
+
+    .teacher-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 50%;
+        background: linear-gradient(to top, #0d0d0f, transparent);
+    }
+
+    .teacher-info {
+        padding: 30px;
+        text-align: center;
+        background: #0d0d0f;
+    }
+
+    .teacher-name {
+        font-size: 1.625rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 8px;
+        letter-spacing: -0.5px;
+    }
+
+    .teacher-subject {
+        color: var(--primary);
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 100px 50px;
+        background: rgba(255,255,255,0.01);
+        border-radius: 30px;
+        border: 2px dashed rgba(255,255,255,0.05);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="header" style="text-align: center; margin-bottom: 60px;">
+    <h1 style="font-size: 3.5rem; color: white; margin-bottom: 15px; font-weight: 800; letter-spacing: -2px;">Bizning Malakali Ustozlarimiz</h1>
+    <p style="color: var(--text-muted); font-size: 1.25rem;">O'zingizga mos tilni tanlang va bilim olishni boshlang</p>
+</div>
+
+<div class="filter-container">
+    <a href="?lang=uz" class="filter-btn {% if current_lang == 'uz' %}active{% endif %}">O'zbek tili</a>
+    <a href="?lang=ru" class="filter-btn {% if current_lang == 'ru' %}active{% endif %}">Rus tili</a>
+    <a href="?lang=en" class="filter-btn {% if current_lang == 'en' %}active{% endif %}">Ingliz tili</a>
+</div>
+
+{% if teachers %}
+    <div class="teachers-grid">
+        {% for teacher in teachers %}
+            <div class="teacher-card">
+                <div class="teacher-image-wrapper">
+                    {% if teacher.image %}
+                        <img src="{{ teacher.image.url }}" alt="{{ teacher.name }}" class="teacher-image">
+                    {% else %}
+                        <img src="https://via.placeholder.com/400x500/101015/ffffff?text=Ustoz" alt="Placeholder" class="teacher-image">
+                    {% endif %}
+                    <div class="teacher-overlay"></div>
+                </div>
+                <div class="teacher-info">
+                    <div class="teacher-name">{{ teacher.name }}</div>
+                    <div class="teacher-subject">{{ teacher.subject }}</div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <h2 style="color: white; margin-bottom: 10px;">Hozircha ustozlar mavjud emas</h2>
+        <p style="color: var(--text-muted);">Tez orada ushbu yo'nalishda mutaxassislar qo'shiladi.</p>
+    </div>
+{% endif %}
+
+{% endblock %}

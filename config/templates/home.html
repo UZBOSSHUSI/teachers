@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Mini Market{% endblock %}
+
+{% block extra_css %}
+<style>
+    .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        border: 1px solid #ddd;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    .card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 5px 10px;
+        margin-top: 5px;
+        border-radius: 5px;
+        text-decoration: none;
+        color: white;
+        font-size: 14px;
+    }
+
+    .edit {
+        background: orange;
+    }
+
+    .delete {
+        background: red;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<h1 style="text-align:center; margin-bottom:30px;">
+    Mini Market
+</h1>
+
+{% if sales %}
+<div class="products">
+    {% for sale in sales %}
+    <div class="card">
+
+        {% if sale.image %}
+            <img src="{{ sale.image.url }}" alt="{{ sale.tovar }}">
+        {% endif %}
+
+        <h3>{{ sale.tovar }}</h3>
+
+        <p>Narxi: {{ sale.price }} $</p>
+
+        {% if user.is_authenticated %}
+
+        <!-- O'zgartirish -->
+        <a class="btn edit" href="{% url 'update' sale.id %}">
+            O'zgartirish
+        </a>
+
+        <!-- O'chirish -->
+        <a class="btn delete" href="{% url 'delete' sale.id %}">
+            O'chirish
+        </a>
+
+        {% endif %}
+
+    </div>
+    {% endfor %}
+</div>
+
+{% else %}
+<h3 style="text-align:center;">
+    Hozircha mahsulotlar yo'q
+</h3>
+{% endif %}
+
+{% endblock %}
